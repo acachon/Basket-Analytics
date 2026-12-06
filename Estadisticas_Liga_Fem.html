@@ -476,7 +476,19 @@ html,body{overflow-x:clip}
 .rd-switch select{font:500 14px var(--font-anthropic-sans);color:var(--rd-bink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:8px 10px;max-width:260px}
 .rd-switch select option{color:#13161C}
 .rd-switch[hidden]{display:none}
-.rd-games{display:flex;gap:8px;overflow-x:auto;padding:0 0 16px;scrollbar-width:none}
+.rd-gwrap{position:relative}
+.rd-gwrap::before,.rd-gwrap::after{content:"";position:absolute;top:2px;bottom:16px;width:44px;pointer-events:none;z-index:2;opacity:0;transition:opacity .18s}
+.rd-gwrap::before{left:0;background:linear-gradient(to right,var(--rd-band2) 20%,transparent)}
+.rd-gwrap::after{right:0;background:linear-gradient(to left,var(--rd-band2) 20%,transparent)}
+.rd-gwrap.has-l::before,.rd-gwrap.has-r::after{opacity:1}
+.rd-gnav{position:absolute;top:calc(50% - 7px);transform:translateY(-50%);z-index:3;width:32px;height:32px;border-radius:999px;border:1px solid rgba(255,255,255,.26);background:rgba(19,22,28,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--rd-bink);font:700 20px/1 var(--font-anthropic-sans);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;box-shadow:0 4px 12px rgba(0,0,0,.4);transition:opacity .18s,background .15s,border-color .15s}
+.rd-gnav.prev{left:4px}.rd-gnav.next{right:4px}
+.rd-gnav:hover:not(:disabled){background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45)}
+.rd-gnav:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.rd-gnav:disabled{opacity:0;pointer-events:none}
+.rd-games{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px;scrollbar-width:none;cursor:grab}
+.rd-games.is-dragging,.rd-games.is-dragging .rd-g{cursor:grabbing;user-select:none}
+.rd-games:focus-visible{outline:2px solid rgba(255,255,255,.6);outline-offset:2px;border-radius:12px}
 .rd-games::-webkit-scrollbar{display:none}
 .rd-g{flex:0 0 auto;min-width:150px;border-radius:12px;padding:9px 12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:auto auto 1fr;gap:2px 8px;align-items:center;text-align:left;color:var(--rd-bink);font:inherit;cursor:pointer}
 .rd-g .j{font:600 12px var(--font-anthropic-sans);color:var(--rd-bmuted)}
@@ -510,7 +522,7 @@ html.fa-nojs .rd-off.fa-card,html.fa-nojs section.rd-off{display:block!important
 .rd-band h1{font-size:34px!important}
 .rd-band .fa-rec{font-size:16px}
 .rd-switch{font-size:13px}.rd-switch select{font-size:16px}
-.rd-g{min-width:170px}.rd-g .j{font-size:14px}.rd-g .wl{font-size:13px}.rd-g .v{font-size:15px}.rd-g .r{font-size:24px}
+.rd-g{min-width:170px}.rd-g .j{font-size:14px}.rd-g .wl{font-size:13px}.rd-g .v{font-size:15px}.rd-g .r{font-size:24px}.rd-gnav{width:28px;height:28px;font-size:18px}
 .rd-gbar{display:inline-flex}
   .rd-band h1{font-size:30px!important}.rd-crest{width:46px;height:46px}
   .rd-switch{margin-left:0;width:100%}.rd-switch select{max-width:none;width:100%}
@@ -542,7 +554,7 @@ table[data-rdg-off~="4"] [data-rdg="4"]{display:none}
       <div class="rd-tt"><div class="fa-h1row"><h1>Fundal Alcobendas</h1></div><div class="rd-sub"><span class="fa-rec" id="fa-rec" title="6 victorias y 1 derrotas">6V · 1D</span><span id="rd-pos">3º del Grupo Par</span></div></div>
       <div class="rd-pick"><div class="rd-gsel"><span>Grupo</span><span class="rd-grp" id="rd-grp" role="group" aria-label="Grupo"><button type="button" data-g="par" aria-pressed="true">Par</button><button type="button" data-g="impar" aria-pressed="false">Impar</button></span></div><label class="rd-switch" id="rd-switch"><span>Cambiar equipo</span><select id="rd-team" aria-label="Cambiar equipo"><option value="Femenino Alcorcón">Femenino Alcorcón</option><option value="Colegio Alameda de Osuna">Colegio Alameda de Osuna</option><option value="Fundal Alcobendas">Fundal Alcobendas</option><option value="Cesur Distrito Olímpico">Cesur Distrito Olímpico</option><option value="Veritas Pozuelo">Veritas Pozuelo</option><option value="C.B. Las Rozas">C.B. Las Rozas</option><option value="Colmenar Viejo A">Colmenar Viejo A</option><option value="Isaac Newton">Isaac Newton</option><option value="Quiero Valcude Alcobendas">Quiero Valcude Alcobendas</option><option value="Ricopia Funbal Alcalá CBJA">Ricopia Funbal Alcalá CBJA</option></select></label></div>
     </div>
-    <div class="rd-games" id="rd-games" role="group" aria-label="Partidos que cuentan (toca para quitar o añadir)"><button type="button" class="rd-g w" aria-pressed="true" title="Ver J1 en la sección Jornadas"><span class="j">J1 · fuera</span><span class="wl">V</span><span class="r">67-66</span><span class="v">vs Veritas</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J2 en la sección Jornadas"><span class="j">J2 · casa</span><span class="wl">V</span><span class="r">76-71</span><span class="v">vs Las Rozas</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J3 en la sección Jornadas"><span class="j">J3 · fuera</span><span class="wl">V</span><span class="r">81-44</span><span class="v">vs Valcude</span></button><button type="button" class="rd-g l" aria-pressed="true" title="Ver J4 en la sección Jornadas"><span class="j">J4 · casa</span><span class="wl">D</span><span class="r">62-63</span><span class="v">vs Alameda</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J5 en la sección Jornadas"><span class="j">J5 · fuera</span><span class="wl">V</span><span class="r">63-57</span><span class="v">vs Cesur</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J6 en la sección Jornadas"><span class="j">J6 · casa</span><span class="wl">V</span><span class="r">71-65</span><span class="v">vs Alcalá</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J7 en la sección Jornadas"><span class="j">J7 · casa</span><span class="wl">V</span><span class="r">73-63</span><span class="v">vs Colmenar</span></button><div class="rd-g rd-next" title="Próximo partido (fecha tentativa)"><span class="j">J8 · fuera</span><span class="wl"></span><span class="r">22/11</span><span class="v">vs Isaac Newton</span></div><div class="rd-g rd-next" title="Próximo partido (fecha tentativa)"><span class="j">J9 · casa</span><span class="wl"></span><span class="r">29/11</span><span class="v">vs Alcorcón</span></div><div class="rd-g rd-next" title="Próximo partido (fecha tentativa)"><span class="j">J10 · casa</span><span class="wl"></span><span class="r">13/12</span><span class="v">vs Veritas</span></div></div><div class="fa-kpi-dots fa-car-dots" aria-hidden="true"><button type="button" tabindex="-1" aria-current="true"></button><button type="button" tabindex="-1" aria-current="false"></button><button type="button" tabindex="-1" aria-current="false"></button><button type="button" tabindex="-1" aria-current="false"></button><button type="button" tabindex="-1" aria-current="false"></button><button type="button" tabindex="-1" aria-current="false"></button><button type="button" tabindex="-1" aria-current="false"></button><button type="button" tabindex="-1" aria-current="false"></button><button type="button" tabindex="-1" aria-current="false"></button><button type="button" tabindex="-1" aria-current="false"></button></div>
+    <div class="rd-gwrap" id="rd-gwrap"><button type="button" class="rd-gnav prev" data-dir="-1" aria-label="Partidos anteriores" disabled="">‹</button><div class="rd-games" id="rd-games" tabindex="0" role="region" aria-label="Partidos por jornada (toca para ver el detalle)"><button type="button" class="rd-g w" aria-pressed="true" title="Ver J1 en la sección Jornadas"><span class="j">J1 · fuera</span><span class="wl">V</span><span class="r">67-66</span><span class="v">vs Veritas</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J2 en la sección Jornadas"><span class="j">J2 · casa</span><span class="wl">V</span><span class="r">76-71</span><span class="v">vs Las Rozas</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J3 en la sección Jornadas"><span class="j">J3 · fuera</span><span class="wl">V</span><span class="r">81-44</span><span class="v">vs Valcude</span></button><button type="button" class="rd-g l" aria-pressed="true" title="Ver J4 en la sección Jornadas"><span class="j">J4 · casa</span><span class="wl">D</span><span class="r">62-63</span><span class="v">vs Alameda</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J5 en la sección Jornadas"><span class="j">J5 · fuera</span><span class="wl">V</span><span class="r">63-57</span><span class="v">vs Cesur</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J6 en la sección Jornadas"><span class="j">J6 · casa</span><span class="wl">V</span><span class="r">71-65</span><span class="v">vs Alcalá</span></button><button type="button" class="rd-g w" aria-pressed="true" title="Ver J7 en la sección Jornadas"><span class="j">J7 · casa</span><span class="wl">V</span><span class="r">73-63</span><span class="v">vs Colmenar</span></button><div class="rd-g rd-next" title="Próximo partido (fecha tentativa)"><span class="j">J8 · fuera</span><span class="wl"></span><span class="r">22/11</span><span class="v">vs Isaac Newton</span></div><div class="rd-g rd-next" title="Próximo partido (fecha tentativa)"><span class="j">J9 · casa</span><span class="wl"></span><span class="r">29/11</span><span class="v">vs Alcorcón</span></div><div class="rd-g rd-next" title="Próximo partido (fecha tentativa)"><span class="j">J10 · casa</span><span class="wl"></span><span class="r">13/12</span><span class="v">vs Veritas</span></div></div><button type="button" class="rd-gnav next" data-dir="1" aria-label="Partidos siguientes">›</button></div>
     <p class="fa-take" data-source="serie partidos">Fundal Alcobendas: 6 de 7 ganados.</p>
   </section>
 
@@ -3816,6 +3828,60 @@ document.querySelectorAll('#gj-eqmode button').forEach((b) => b.addEventListener
     upd();
   }
 
+  // --- Carrusel de partidos en la cabecera (flechas, sombras laterales, arrastre con ratón y teclado)
+  const rdGWrap = document.getElementById('rd-gwrap'), rdGB = document.getElementById('rd-games');
+  let lastGamesKey = '';
+  const updGamesNav = () => {
+    if (!rdGWrap || !rdGB) return;
+    const max = Math.max(0, rdGB.scrollWidth - rdGB.clientWidth);
+    const hasL = rdGB.scrollLeft > 2;
+    const hasR = max > 2 && rdGB.scrollLeft < max - 2;
+    rdGWrap.classList.toggle('has-l', hasL);
+    rdGWrap.classList.toggle('has-r', hasR);
+    const p = rdGWrap.querySelector('.rd-gnav.prev'), n = rdGWrap.querySelector('.rd-gnav.next');
+    if (p) p.disabled = !hasL;
+    if (n) n.disabled = !hasR;
+  };
+  if (rdGWrap && rdGB) {
+    rdGWrap.querySelectorAll('.rd-gnav').forEach((btn) => btn.addEventListener('click', () => {
+      const step = Math.max(220, Math.round(rdGB.clientWidth * 0.75));
+      rdGB.scrollBy({ left: Number(btn.dataset.dir) * step, behavior: 'smooth' });
+    }));
+    rdGB.addEventListener('scroll', updGamesNav, { passive: true });
+    window.addEventListener('resize', updGamesNav);
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(updGamesNav).observe(rdGB);
+    rdGB.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      const card = rdGB.querySelector('.rd-g');
+      const step = card ? card.getBoundingClientRect().width + 8 : 200;
+      rdGB.scrollBy({ left: (e.key === 'ArrowRight' ? 1 : -1) * step, behavior: 'smooth' });
+      e.preventDefault();
+    });
+    let dragDown = false, dragMoved = false, dragX = 0, dragS = 0, suppressClick = false;
+    rdGB.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || rdGB.scrollWidth <= rdGB.clientWidth + 1) return;
+      dragDown = true; dragMoved = false; dragX = e.clientX; dragS = rdGB.scrollLeft;
+    });
+    window.addEventListener('mousemove', (e) => {
+      if (!dragDown) return;
+      const dx = e.clientX - dragX;
+      if (!dragMoved && Math.abs(dx) > 6) { dragMoved = true; rdGB.classList.add('is-dragging'); }
+      if (dragMoved) { rdGB.scrollLeft = dragS - dx; e.preventDefault(); }
+    });
+    window.addEventListener('mouseup', () => {
+      if (!dragDown) return;
+      dragDown = false;
+      if (dragMoved) {
+        rdGB.classList.remove('is-dragging');
+        suppressClick = true;
+        setTimeout(() => { suppressClick = false; }, 0);
+      }
+    });
+    rdGB.addEventListener('click', (e) => {
+      if (suppressClick) { e.preventDefault(); e.stopPropagation(); suppressClick = false; }
+    }, true);
+  }
+
   // --- Rediseño: cabecera marcador (escudo, puesto, cambio de equipo y partidos que cuentan)
   function rdHeader(eq, partidos) {
     const crestBox = document.getElementById('rd-crest');
@@ -3856,7 +3922,10 @@ b.querySelector('.v').textContent = 'vs ' + short(f[1] === eq ? f[2] : f[1]);
 b.title = 'Próximo partido (fecha tentativa)';
 return b;
 })));
-carDots(gb);
+const gKey = window.__faG + '|' + eq;
+if (gKey !== lastGamesKey) { lastGamesKey = gKey; gb.scrollLeft = 0; }
+updGamesNav();
+requestAnimationFrame(updGamesNav);
     }
   }
   document.getElementById('rd-team')?.addEventListener('change', (e) => {
@@ -4345,8 +4414,11 @@ go(); setTimeout(go, 600);
   const wheelH = () => document.querySelectorAll('.rd-games, .fa-carousel, .fa-kpis, .fa-mt-tiles').forEach((el) => {
     if (wheelBound.has(el)) return; wheelBound.add(el);
     el.addEventListener('wheel', (e) => {
-      if (el.scrollWidth <= el.clientWidth) return;
+      if (el.scrollWidth <= el.clientWidth + 1) return;
       if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      const atStart = el.scrollLeft <= 0 && e.deltaY < 0;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1 && e.deltaY > 0;
+      if (atStart || atEnd) return;
       el.scrollLeft += e.deltaY;
       e.preventDefault();
     }, { passive: false });
