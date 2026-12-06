@@ -4169,10 +4169,12 @@ function quartersTable(p) {
 if (p.q1_local == null) return null;
 const t = el('table', 'fa-jt'), tb = el('tbody');
 const trg = el('tr', 'g'); const tdg = el('td', '', 'Cuartos'); tdg.colSpan = 3; trg.append(tdg); tb.append(trg);
+let cl = 0, cv = 0;
 for (let q = 1; q <= 4; q++) {
 const x = n(p['q' + q + '_local']), y = n(p['q' + q + '_visitante']);
-const tr = el('tr');
-cell(tr, 'l' + (x > y ? ' best' : ''), String(x)); cell(tr, 'k', 'Q' + q); cell(tr, 'v' + (y > x ? ' best' : ''), String(y));
+cl += x; cv += y;
+const tr = el('tr'), lt = q > 1 ? x + ' (' + cl + ')' : String(x), vt = q > 1 ? y + ' (' + cv + ')' : String(y);
+cell(tr, 'l' + (x > y ? ' best' : ''), lt); cell(tr, 'k', 'Q' + q); cell(tr, 'v' + (y > x ? ' best' : ''), vt);
 tb.append(tr);
 }
 t.append(tb); return t;
