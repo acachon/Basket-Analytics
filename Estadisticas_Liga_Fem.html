@@ -4372,12 +4372,24 @@ go(); setTimeout(go, 600);
     c.setAttribute('aria-label', 'Carrusel' + (t ? ': ' + t.textContent.trim() : '') + (nth > 0 ? ' (' + (nth + 1) + ')' : '') + ' — usa las flechas para desplazar');
   });
   carA11y();
+  // permite desplazar los carruseles horizontales con la rueda del ratón (vertical -> horizontal)
+  const wheelBound = new WeakSet();
+  const wheelH = () => document.querySelectorAll('.rd-games, .fa-carousel, .fa-kpis, .fa-mt-tiles').forEach((el) => {
+    if (wheelBound.has(el)) return; wheelBound.add(el);
+    el.addEventListener('wheel', (e) => {
+      if (el.scrollWidth <= el.clientWidth) return;
+      if (Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return;
+      el.scrollLeft += e.deltaY;
+      e.preventDefault();
+    }, { passive: false });
+  });
+  wheelH();
   // Sombra junto a la columna fija cuando la tabla está desplazada a la derecha
   const watch = () => document.querySelectorAll('.fa-tablewrap, .fa-mt-tw').forEach((w) => {
     if (done.has(w)) return; done.add(w);
     const f = () => w.classList.toggle('fa-xs', w.scrollLeft > 2); w.addEventListener('scroll', f, { passive: true }); f();
   });
-  const mark2 = () => { mark(); watch(); };
+  const mark2 = () => { mark(); watch(); wheelH(); };
   mark2();
   addEventListener('scroll', hide, { passive: true });
   new MutationObserver(mark2).observe(document.querySelector('.fa') || document.body, { childList: true, subtree: true });
